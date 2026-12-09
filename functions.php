@@ -355,6 +355,7 @@ if (! function_exists('ct_cele_social_array')) {
     {
         $social_sites = array(
             'twitter'       => 'cele_twitter_profile',
+            'bluesky'       => 'cele_bluesky_profile',
             'facebook'      => 'cele_facebook_profile',
             'instagram'     => 'cele_instagram_profile',
             'linkedin'      => 'cele_linkedin_profile',
@@ -384,6 +385,7 @@ if (! function_exists('ct_cele_social_array')) {
             'goodreads'		=> 'cele_goodreads_profile',
             'google-wallet' => 'cele_google_wallet_profile',
             'hacker-news'   => 'cele_hacker-news_profile',
+            'mastodon'      => 'cele_mastodon_profile',
             'medium'        => 'cele_medium_profile',
             'meetup'        => 'cele_meetup_profile',
             'mixcloud'      => 'cele_mixcloud_profile',
@@ -497,7 +499,10 @@ if (! function_exists('ct_cele_social_icons_output')) {
 						</li>
 					<?php } else { ?>
 					<a class="<?php echo esc_attr($active_site); ?>" target="_blank"
-					   href="<?php echo esc_url(get_theme_mod($key)); ?>">
+					   href="<?php echo esc_url(get_theme_mod($key)); ?>"
+                       <?php if ($active_site == 'mastodon') {
+                           echo 'rel="me"';
+                       } ?>>
 						<i class="<?php echo esc_attr($class); ?>"
 						   title="<?php echo esc_attr($active_site); ?>"></i>
 						<span class="screen-reader-text"><?php echo esc_html($active_site);  ?></span>
